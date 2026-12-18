@@ -1,4 +1,4 @@
-pkgbase = claude-desktop
+pkgbase = claude-desktop-rowland007
 	pkgdesc = Official Claude AI desktop app from Anthropic — Chat, Cowork, and Claude Code
 	pkgver = 19.39161.1
 	pkgrel = 1
@@ -66,4 +66,4 @@ pkgbase = claude-desktop
 	validpgpkeys = 31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
 	sha256sums_aarch64 = 44502ea206a4413e3e0c6d0ebeb39ef965d5c13b424e39b287615bded08ef956
 
-pkgname = claude-desktop
+pkgname = claude-desktop-rowland007
