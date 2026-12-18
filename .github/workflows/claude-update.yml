@@ -180,54 +180,54 @@ jobs:
       # could leave AUR behind forever. So this step must be idempotent:
       # a fresh clone that already matches means nothing to do.
       # AUR rejects subdirectories, so only the package files are copied.
-      - name: Publish to AUR
-        if: steps.release.outputs.status == '0'
-        env:
-          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
-          # Passed through env, never inlined with ${{ }}: a commit
-          # subject is text a human typed, and inlining it would splice
-          # it into the script itself.
-          MESSAGE: ${{ steps.release.outputs.message }}
-        run: |
-          key="$RUNNER_TEMP/aur_key"
-          trap 'rm -f "$key"' EXIT
-          # umask makes the file private from the moment it exists.
-          (umask 077 && printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > "$key")
-          # Pinned host keys: never trust whatever server answers.
-          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/aur_known_hosts"
-
-          aur="$RUNNER_TEMP/aur"
-          git clone ssh://aur@aur.archlinux.org/claude-desktop.git "$aur"
-          cp PKGBUILD .SRCINFO claude-desktop.sh "$aur/"
-          cd "$aur"
-          git add PKGBUILD .SRCINFO claude-desktop.sh
-          if git diff --cached --quiet; then
-            echo "No changes for AUR, skipping commit"
-            exit 0
-          fi
-          git commit -m "$MESSAGE"
-          # act sets ACT=true. Whatever event it simulates, a local test
-          # must never publish.
-          if [[ $DRY_RUN == true || -n ${ACT:-} ]]; then
-            echo "Dry run: would push to AUR:"
-            git show --stat HEAD
-          else
-            # AUR's SSH server sometimes closes the connection (run #16
-            # failed on push right after a successful clone). Retrying is
-            # safe: if a dropped push actually landed, the next attempt
-            # finds nothing to push and succeeds.
-            delays=(15 45)
-            for attempt in 1 2 3; do
-              if git push origin master; then
-                break
-              fi
-              echo "::warning::git push to AUR failed (attempt $attempt of 3)"
-              if (( attempt == 3 )); then
-                exit 1
-              fi
-              sleep "${delays[attempt - 1]}"
-            done
-          fi
+#      - name: Publish to AUR
+#        if: steps.release.outputs.status == '0'
+#        env:
+#          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+#          # Passed through env, never inlined with ${{ }}: a commit
+#          # subject is text a human typed, and inlining it would splice
+#          # it into the script itself.
+#          MESSAGE: ${{ steps.release.outputs.message }}
+#        run: |
+#          key="$RUNNER_TEMP/aur_key"
+#          trap 'rm -f "$key"' EXIT
+#          # umask makes the file private from the moment it exists.
+#          (umask 077 && printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > "$key")
+#          # Pinned host keys: never trust whatever server answers.
+#          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/aur_known_hosts"
+#
+#          aur="$RUNNER_TEMP/aur"
+#          git clone ssh://aur@aur.archlinux.org/claude-desktop.git "$aur"
+#          cp PKGBUILD .SRCINFO claude-desktop.sh "$aur/"
+#          cd "$aur"
+#          git add PKGBUILD .SRCINFO claude-desktop.sh
+#          if git diff --cached --quiet; then
+#            echo "No changes for AUR, skipping commit"
+#            exit 0
+#          fi
+#          git commit -m "$MESSAGE"
+#          # act sets ACT=true. Whatever event it simulates, a local test
+#          # must never publish.
+#          if [[ $DRY_RUN == true || -n ${ACT:-} ]]; then
+#            echo "Dry run: would push to AUR:"
+#            git show --stat HEAD
+#          else
+#            # AUR's SSH server sometimes closes the connection (run #16
+#            # failed on push right after a successful clone). Retrying is
+#            # safe: if a dropped push actually landed, the next attempt
+#            # finds nothing to push and succeeds.
+#            delays=(15 45)
+#            for attempt in 1 2 3; do
+#              if git push origin master; then
+#                break
+#              fi
+#              echo "::warning::git push to AUR failed (attempt $attempt of 3)"
+#              if (( attempt == 3 )); then
+#                exit 1
+#              fi
+#              sleep "${delays[attempt - 1]}"
+#            done
+#          fi
 
       # Only the files --apply changed, added by name: the build leaves
       # src/, pkg/ and the .deb in the workspace. Commits made with the
