@@ -7,7 +7,7 @@
 # of that is reproduced here.
 
 pkgname=claude-desktop-rowland007
-pkgver=19.28495.1
+pkgver=19.39161.4
 pkgrel=1
 pkgdesc="Official Claude AI desktop app from Anthropic — Chat, Cowork, and Claude Code"
 arch=('x86_64' 'aarch64')
@@ -91,13 +91,15 @@ conflicts=('claude' 'claude-desktop-bin' 'claude-desktop')
 options=('!strip' '!debug')
 
 _baseurl="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop"
-source=("claude-desktop.sh")
+source=("claude-desktop.sh"
+        "https://downloads.claude.ai/claude-desktop/key.asc")
 source_x86_64=("${_baseurl}/claude-desktop_${pkgver}_amd64.deb")
 source_aarch64=("${_baseurl}/claude-desktop_${pkgver}_arm64.deb")
 validpgpkeys=('31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE')
-sha256sums=('30127804b75766caaec5a008f3593793f34f11bdcaed34f9181273e622b01a7c')
-sha256sums_x86_64=('ee0369ee509df6869a6181ea3cf25d0815a8fb802899ab5951b262e468f5b011')
-sha256sums_aarch64=('a86f623df99609d518b9bb9faa5b306c3af6e7f6aaf6708650a7d3ce5b52224b')
+sha256sums=('30127804b75766caaec5a008f3593793f34f11bdcaed34f9181273e622b01a7c'
+            'SKIP')
+sha256sums_x86_64=('ddd61c133cdafbc7b025a6ef030efe71c2fc99fb78bab394f346dba8a4a686a5')
+sha256sums_aarch64=('fa8e899133d9e52571f5feb9e8982fa92151b600947d5c7e4ee49bb0b1d49cf5')
 
 package() {
   # A .deb is an ar archive, which makepkg unpacks like any other source:
