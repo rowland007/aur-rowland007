@@ -81,8 +81,6 @@ optdepends=('gnome-keyring: credential storage via Secret Service (GNOME)'
             'xdg-desktop-portal-gtk: portal backend for GTK desktops'
             'xdg-desktop-portal-kde: portal backend for KDE Plasma')
 
-validpgpkeys=('31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE')
-
 conflicts=('claude' 'claude-desktop-bin' 'claude-desktop')
 
 # makepkg normally strips debug symbols from binaries after package().
@@ -93,17 +91,14 @@ conflicts=('claude' 'claude-desktop-bin' 'claude-desktop')
 options=('!strip' '!debug')
 
 _baseurl="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop"
-source=("claude-desktop.sh")
-source_x86_64=(
-  "${_baseurl}/claude-desktop_${pkgver}_amd64.deb"
-  "claude-desktop_${pkgver}_amd64.deb.sig::${_baseurl}/claude-desktop_${pkgver}_amd64.deb.sig"
-)
+source=("claude-desktop.sh"
+        "https://downloads.claude.ai/claude-desktop/key.asc")
+source_x86_64=("${_baseurl}/claude-desktop_${pkgver}_amd64.deb")
 source_aarch64=("${_baseurl}/claude-desktop_${pkgver}_arm64.deb")
-sha256sums=('30127804b75766caaec5a008f3593793f34f11bdcaed34f9181273e622b01a7c')
-sha256sums_x86_64=(
-  'ddd61c133cdafbc7b025a6ef030efe71c2fc99fb78bab394f346dba8a4a686a5'
-  'SKIP'
-)
+validpgpkeys=('31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE')
+sha256sums=('30127804b75766caaec5a008f3593793f34f11bdcaed34f9181273e622b01a7c'
+            'SKIP')
+sha256sums_x86_64=('ddd61c133cdafbc7b025a6ef030efe71c2fc99fb78bab394f346dba8a4a686a5')
 sha256sums_aarch64=('fa8e899133d9e52571f5feb9e8982fa92151b600947d5c7e4ee49bb0b1d49cf5')
 
 package() {
