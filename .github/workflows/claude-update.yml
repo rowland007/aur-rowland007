@@ -3,8 +3,8 @@ name: Update
 on:
   # Every 4 hours, at minute 17: scheduled runs at GitHub's busy :00
   # slot can be delayed or dropped.
-  schedule:
-    - cron: "17 */4 * * *"
+  #schedule:
+  #  - cron: "17 */4 * * *"
   # A human change to the package (a fix for a flagged release, a pkgrel
   # bump, a launcher edit) must reach AUR too. Pushes made by this
   # workflow use the built-in token, which never triggers workflows.
